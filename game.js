@@ -158,7 +158,7 @@
       <div class="town-scene" aria-label="Carte du village, clique sur une boutique pour y entrer">
         <div class="town-title">🌼 Petit village des amis 🌼</div>
         <span class="flower f1">✿</span><span class="flower f2">✿</span><span class="flower f3">✿</span><span class="flower f4">✿</span>
-        ${Object.entries(shops).map(([id, shop]) => `<button type="button" class="shop-building ${id}" data-action="enter-shop" data-shop="${id}" aria-label="Entrer dans ${shop.name}"><span class="shop-icon">${shop.icon}</span><span class="shop-label">${shop.name}</span>${hasTag(missions.find((mission) => mission.tag === (id === "bakery" ? "cake" : id === "decor" ? "decor" : id === "candy" ? "treats" : id === "market" ? "drinks" : "gift")).tag) ? `<span class="shop-open" title="Mission accomplie">✓</span>` : ""}</button>`).join("")}
+        ${Object.entries(shops).map(([id, shop]) => `<button type="button" class="shop-building ${id}" data-action="enter-shop" data-shop="${id}" aria-label="Entrer dans ${shop.name}"><span class="shop-awning" aria-hidden="true"></span><span class="shop-window" aria-hidden="true"><span class="shop-icon">${shop.icon}</span></span><span class="shop-door" aria-hidden="true"></span><span class="shop-label">${shop.name}</span>${hasTag(missions.find((mission) => mission.tag === (id === "bakery" ? "cake" : id === "decor" ? "decor" : id === "candy" ? "treats" : id === "market" ? "drinks" : "gift")).tag) ? `<span class="shop-open" title="Mission accomplie">✓</span>` : ""}</button>`).join("")}
         <div class="player-marker" style="left:${position.left};top:${position.top}"><span class="marker-animal">${getAnimal().emoji}</span><span class="marker-shadow"></span></div>
         <div class="speech-bubble" id="town-speech">Par quelle boutique on commence ? ✨</div>
       </div>
@@ -221,7 +221,13 @@
     modal.id = "modal-backdrop";
     modal.innerHTML = `<section class="modal" role="dialog" aria-modal="true">${content}<button type="button" class="icon-btn modal-close" data-action="close-modal" aria-label="Fermer">×</button></section>`;
     document.body.append(modal);
-    modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+    modal.querySelector(".modal-close").focus();
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal || event.target.closest('[data-action="close-modal"]')) closeModal();
+    });
+    modal.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeModal();
+    });
   }
   function closeModal() { document.querySelector("#modal-backdrop")?.remove(); }
   function setupItems() {
