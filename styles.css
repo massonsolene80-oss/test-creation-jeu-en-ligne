@@ -204,18 +204,16 @@ h3 { margin-bottom: 6px; }
 .mission-copy { flex: 1; font-weight: 900; }
 .mission-copy small { display: block; color: var(--brown); font-weight: 600; }
 .party-stage {
-  position: relative; min-height: 330px; overflow: hidden; margin: 18px 0; border: 5px solid #fff;
-  border-radius: 24px; background:
-    radial-gradient(circle at 50% 23%, #fffae8 0 3%, transparent 3.2%),
-    linear-gradient(180deg, #f6dbdf 0 59%, #ddedcf 59% 100%);
+  position: relative; height: clamp(270px, 52vw, 540px); max-height: 62vh; overflow: hidden; margin: 18px 0; border: 5px solid #fff;
+  border-radius: 24px; background: #e9b5ad; box-shadow: 0 12px 30px rgb(102 74 52 / 14%);
 }
-.party-stage::before { position: absolute; inset: 0 0 auto; height: 12px; background: repeating-linear-gradient(90deg, #ed989f 0 24px, #f6d990 24px 48px, #a5c397 48px 72px); content: ""; }
-.party-stage .party-window { position: absolute; top: 47px; right: 7%; width: 76px; height: 94px; border: 7px solid #fff7ec; border-radius: 28px 28px 8px 8px; background: linear-gradient(#c6e5ef 0 55%, #c8d8ad 56%); }
-.party-stage .party-table { position: absolute; bottom: 19%; left: 50%; width: 68%; height: 49px; border: 6px solid #fffaf0; border-radius: 50%; background: #e6b47c; transform: translateX(-50%); }
-.party-stage .party-table::after { position: absolute; top: 25px; left: 16%; width: 8px; height: 60px; border-radius: 0 0 8px 8px; background: #ae8363; box-shadow: 180px 0 #ae8363; content: ""; }
+.party-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+.party-stage::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgb(81 42 39 / 8%), transparent 30% 68%, rgb(81 42 39 / 10%)); content: ""; pointer-events: none; }
 .party-piece { position: absolute; z-index: 2; display: grid; place-items: center; min-width: 55px; min-height: 54px; padding: 3px; border: 2px solid white; border-radius: 17px; background: rgb(255 249 240 / 80%); font-size: 2.2rem; animation: pop-in .32s ease; }
-.party-piece.banner { top: 47px; left: 50%; padding: 4px 12px; border-radius: 12px; background: #f4d3d4; font-size: 1rem; font-weight: 1000; transform: translateX(-50%); }
-.party-piece.balloon1 { top: 45px; left: 17%; }.party-piece.balloon2 { top: 73px; left: 29%; }.party-piece.cake { left: 50%; bottom: 34%; transform: translateX(-50%); }.party-piece.drinks { right: 25%; bottom: 33%; }.party-piece.treats { left: 25%; bottom: 33%; }.party-piece.gift { right: 9%; bottom: 13%; }
+.party-piece.banner { top: 12%; left: 50%; padding: 5px 13px; border-radius: 12px; background: #f4d3d4; font-size: .9rem; font-weight: 1000; transform: translateX(-50%); }
+.party-piece.balloon1 { top: 17%; left: 9%; }.party-piece.balloon2 { top: 23%; left: 17%; }.party-piece.cake { left: 52%; bottom: 30%; transform: translateX(-50%); }.party-piece.drinks { right: 22%; bottom: 27%; }.party-piece.treats { left: 28%; bottom: 26%; }.party-piece.gift { right: 7%; bottom: 11%; }
+.party-character { position: absolute; z-index: 3; display: grid; place-items: center; width: 60px; height: 60px; border: 2px solid rgb(255 255 255 / 88%); border-radius: 50%; background: rgb(255 249 240 / 78%); font-size: 2.6rem; filter: drop-shadow(0 5px 4px rgb(62 38 29 / 20%)); animation: bob 1.8s ease-in-out infinite; }
+.main-character { bottom: 5%; left: 6%; }.friend-character { right: 7%; bottom: 6%; animation-delay: .4s; }
 .setup-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; margin-top: 8px; padding: 11px 13px; border-radius: 14px; background: #f8efe4; font-weight: 900; }
 .setup-item.done { color: var(--sage-deep); background: #edf2e8; }
 .final-card { position: relative; overflow: hidden; }
@@ -271,7 +269,7 @@ h3 { margin-bottom: 6px; }
   .animal-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
   .animal-card { min-height: 80px; padding: 7px 1px; }.animal-emoji { font-size: 1.8rem; }.animal-name { font-size: .62rem; }
   .panel-heading { align-items: flex-start; flex-direction: column; }.panel-heading .btn { align-self: flex-start; }
-  .modal { padding: 23px 17px; }.party-stage { min-height: 275px; }
+  .modal { padding: 23px 17px; }.party-stage { height: max(270px, 68vw); max-height: 52vh; }
   .party-piece { min-width: 44px; min-height: 44px; font-size: 1.8rem; }
 }
 @media (prefers-reduced-motion: reduce) {

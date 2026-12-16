@@ -245,15 +245,15 @@
     const setup = setupItems();
     return `<section class="screen">${header()}<div class="shop-screen">
       <div class="panel-heading"><div><p class="eyebrow">La dernière ligne droite · Chez Lila</p><h2>On prépare la fête ! 🎉</h2><p>Installe chaque petite trouvaille pour révéler la surprise.</p></div><span style="font-size:2.7rem">🏡</span></div>
-      <div class="party-stage">
-        <div class="party-window"></div><div class="party-table"></div>
+      <div class="party-stage" role="img" aria-label="La salle d'anniversaire de Lila décorée en rose, avec un gâteau aux fraises et des guirlandes lumineuses">
+        <img class="party-backdrop" src="party-background.png" alt="">
         ${state.setup.decor ? `<span class="party-piece banner">Joyeux anniversaire ♡</span><span class="party-piece balloon1">🎈</span><span class="party-piece balloon2">🎈</span>` : ""}
         ${state.setup.cake ? `<span class="party-piece cake">${setup[1].piece}</span>` : ""}
         ${state.setup.treats ? `<span class="party-piece treats">${setup[2].piece}</span>` : ""}
         ${state.setup.drinks ? `<span class="party-piece drinks">${setup[3].piece}</span>` : ""}
         ${state.setup.gift ? `<span class="party-piece gift">${setup[4].piece}</span>` : ""}
-        <span class="party-piece" style="left:6%;bottom:9%;border:0;background:transparent;font-size:2.5rem">${getAnimal().emoji}</span>
-        <span class="party-piece" style="right:7%;bottom:22%;border:0;background:transparent;font-size:2.5rem">🐻</span>
+        <span class="party-character main-character">${getAnimal().emoji}</span>
+        <span class="party-character friend-character">🐻</span>
       </div>
       <div class="mission-list">${setup.map((item) => `<div class="setup-item ${item.done ? "done" : ""}"><span>${item.done ? "✅" : item.emoji} ${item.label}</span><button type="button" class="btn small ${item.done ? "sage" : "primary"}" data-action="place" data-id="${item.id}" ${item.done ? "disabled" : ""}>${item.done ? "Installé !" : "Installer"}</button></div>`).join("")}</div>
       <div class="button-row"><button type="button" class="btn sage" data-action="town">← Retour aux boutiques</button><button type="button" class="btn primary" data-action="finish-party" ${setup.every((item) => item.done) ? "" : "disabled"}>C'est la fête ! 🎊</button></div>

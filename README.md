@@ -26,4 +26,4 @@ Le dépôt contient un workflow GitHub Actions (`.github/workflows/pages.yml`) q
 - Quand tout est prêt, installe les objets dans la scène d'anniversaire et termine la fête.
 - Utilise ↻ pour recommencer. La confirmation protège contre l'effacement accidentel de ta partie.
 
-Tout le jeu est en HTML, CSS et JavaScript natifs, sans dépendance externe, et fonctionne sur ordinateur, tablette et mobile.
+Tout le jeu est en HTML, CSS et JavaScript natifs, sans dépendance externe, et fonctionne sur ordinateur, tablette et mobile. Le décor de la salle de fête est fourni dans `party-background.png`.
