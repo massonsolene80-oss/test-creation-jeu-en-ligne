@@ -63,8 +63,101 @@
   let toastTimer;
   let currentShop = null;
   let townPosition = { left: "50%", top: "76%" };
+  let musicEnabled = loadMusicPreference();
+  let musicPlaying = false;
+  let musicContext = null;
+  let musicMaster = null;
+  let musicLoop = null;
+  let musicSuspendTimer = null;
   const game = document.querySelector("#game");
   const toast = document.querySelector("#toast");
+  const musicToggle = document.querySelector("#music-toggle");
+
+  function loadMusicPreference() {
+    try { return localStorage.getItem("my-little-party-music") !== "off"; }
+    catch (error) { console.warn("La préférence musicale n'a pas pu être lue.", error); return true; }
+  }
+  function saveMusicPreference() {
+    try { localStorage.setItem("my-little-party-music", musicEnabled ? "on" : "off"); }
+    catch (error) { console.warn("La préférence musicale n'a pas pu être sauvegardée.", error); }
+  }
+  function updateMusicButton() {
+    musicToggle.classList.toggle("is-playing", musicPlaying);
+    musicToggle.setAttribute("aria-pressed", String(musicPlaying));
+    const label = musicPlaying ? "Couper la musique" : musicEnabled ? "Activer la musique" : "Musique coupée";
+    musicToggle.setAttribute("aria-label", label);
+    document.querySelector("#music-label").textContent = label;
+  }
+  function playTone(frequency, start, duration, volume) {
+    const oscillator = musicContext.createOscillator();
+    const envelope = musicContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(frequency, start);
+    envelope.gain.setValueAtTime(0.0001, start);
+    envelope.gain.exponentialRampToValueAtTime(volume, start + 0.12);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    oscillator.connect(envelope);
+    envelope.connect(musicMaster);
+    oscillator.start(start);
+    oscillator.stop(start + duration + 0.03);
+  }
+  function playMusicPhrase() {
+    if (!musicContext || !musicPlaying) return;
+    const start = musicContext.currentTime + 0.04;
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 698.46, 783.99];
+    melody.forEach((note, index) => playTone(note, start + index * 0.52, 0.78, 0.12));
+    [261.63, 329.63, 392].forEach((note) => playTone(note, start, 4.3, 0.025));
+  }
+  function startMusic() {
+    if (!musicEnabled || musicPlaying) return;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) {
+      showToast("La musique n'est pas prise en charge par ce navigateur.");
+      return;
+    }
+    try {
+      if (!musicContext) {
+        musicContext = new AudioContext();
+        musicMaster = musicContext.createGain();
+        musicMaster.gain.value = 0;
+        musicMaster.connect(musicContext.destination);
+      }
+      clearTimeout(musicSuspendTimer);
+      const begin = () => {
+        if (!musicEnabled) return;
+        musicPlaying = true;
+        musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
+        musicMaster.gain.setTargetAtTime(0.38, musicContext.currentTime, 0.35);
+        playMusicPhrase();
+        musicLoop = window.setInterval(playMusicPhrase, 4600);
+        updateMusicButton();
+      };
+      if (musicContext.state === "suspended") {
+        musicContext.resume().then(begin).catch((error) => {
+          console.warn("La musique n'a pas pu démarrer.", error);
+          showToast("Impossible de démarrer la musique pour le moment.");
+        });
+      } else {
+        begin();
+      }
+    } catch (error) {
+      console.warn("La musique n'a pas pu démarrer.", error);
+      showToast("Impossible de démarrer la musique pour le moment.");
+    }
+  }
+  function stopMusic() {
+    musicPlaying = false;
+    clearInterval(musicLoop);
+    musicLoop = null;
+    if (musicContext && musicMaster && musicContext.state === "running") {
+      musicMaster.gain.cancelScheduledValues(musicContext.currentTime);
+      musicMaster.gain.setTargetAtTime(0, musicContext.currentTime, 0.12);
+      musicSuspendTimer = window.setTimeout(() => {
+        if (!musicPlaying && musicContext.state === "running") musicContext.suspend();
+      }, 500);
+    }
+    updateMusicButton();
+  }
 
   function loadState() {
     try {
@@ -188,6 +281,7 @@
   function render() {
     const views = { welcome: welcomeScreen, character: characterScreen, message: messageScreen, town: townScreen, shop: shopScreen, party: partyScreen, finished: finishedScreen };
     game.innerHTML = (views[state.screen] || welcomeScreen)();
+    updateMusicButton();
   }
   function buyProduct(id) {
     const product = products.find((entry) => entry.id === id);
@@ -306,7 +400,7 @@
     const button = event.target.closest("[data-action]");
     if (!button) return;
     const action = button.dataset.action;
-    if (action === "start") setScreen("character");
+    if (action === "start") { startMusic(); setScreen("character"); }
     else if (action === "select-animal") {
       state.player = button.dataset.id;
       game.querySelectorAll(".animal-card").forEach((card) => {
@@ -347,6 +441,13 @@
   });
   game.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && event.target.id === "player-name") game.querySelector('[data-action="confirm-character"]').click();
+  });
+  musicToggle.addEventListener("click", () => {
+    musicEnabled = !musicPlaying;
+    saveMusicPreference();
+    if (musicEnabled) startMusic();
+    else stopMusic();
+    updateMusicButton();
   });
   game.addEventListener("click", (event) => {
     if (state.screen !== "town" || event.target.closest("[data-action]")) return;

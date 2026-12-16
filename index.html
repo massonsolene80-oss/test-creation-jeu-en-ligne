@@ -7,7 +7,7 @@
     <meta name="description" content="Un petit jeu cosy où tu organises une fête d'anniversaire toute rose et fruitée !">
     <title>My Little Party — une aventure toute douce</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=party-scene">
+    <link rel="stylesheet" href="styles.css?v=party-music">
   </head>
   <body>
     <main id="game" class="game-shell" aria-live="polite">
@@ -16,8 +16,11 @@
         <p>Le petit monde s'éveille…</p>
       </div>
     </main>
+    <button id="music-toggle" class="music-toggle" type="button" aria-label="Activer la musique" aria-pressed="false">
+      <span aria-hidden="true">♫</span><span id="music-label">Activer la musique</span>
+    </button>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
-    <script src="game.js?v=party-scene"></script>
+    <script src="game.js?v=party-music"></script>
   </body>
 </html>

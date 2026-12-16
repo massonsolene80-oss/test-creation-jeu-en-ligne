@@ -25,5 +25,6 @@ Le dépôt contient un workflow GitHub Actions (`.github/workflows/pages.yml`) q
 - Achète avec tes 150 pièces, consulte ton inventaire et suis les cinq missions.
 - Quand tout est prêt, installe les objets dans la scène d'anniversaire et termine la fête.
 - Utilise ↻ pour recommencer. La confirmation protège contre l'effacement accidentel de ta partie.
+- La mélodie d'ambiance démarre au début de l'aventure ; le bouton ♫ permet de la couper ou de la réactiver.
 
 Tout le jeu est en HTML, CSS et JavaScript natifs, sans dépendance externe, et fonctionne sur ordinateur, tablette et mobile. Le décor de la salle de fête est fourni dans `party-background.png`.
