@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5ebdd">
+    <meta name="description" content="Un petit jeu cosy où tu organises une fête d'anniversaire toute rose et fruitée !">
+    <title>My Little Party — une aventure toute douce</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main id="game" class="game-shell" aria-live="polite">
+      <div class="loading-card">
+        <span class="loading-heart">♡</span>
+        <p>Le petit monde s'éveille…</p>
+      </div>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+    <script src="game.js"></script>
+  </body>
+</html>
